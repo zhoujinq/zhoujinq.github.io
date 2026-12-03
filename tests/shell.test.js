@@ -153,7 +153,7 @@ test('projects 返回完整九项，前三项详介且后六项简短', () => {
     assert.ok(!/痛点：|思路：|结果：/.test(blocks[i]), `第 ${i + 1} 项只保留简单介绍`);
     assert.ok(blocks[i].length < 180, `第 ${i + 1} 项介绍过长`);
   }
-  for (const text of ['累计辅助首次建联 80 家新客户', '80:13:7', '58.3 vs 59.1', '1992—2026 年 50 余套真题', '累计背词 8000 余个', '完成 13 套真题练习']) assert.ok(result.text.includes(text), `projects 缺少简历口径：${text}`);
+  for (const text of ['累计辅助首次建联 80 家新客户', '80:13:7', '62.0 分', '1992—2026 年 50 余套真题', '累计背词 8000 余个', '完成 13 套真题练习']) assert.ok(result.text.includes(text), `projects 缺少简历口径：${text}`);
   assert.match(ok(shell, 'cat /projects/03').text, /日语 N1 备考教练/);
   assert.match(ok(shell, 'index').text, /\/projects：9 个项目/);
 });

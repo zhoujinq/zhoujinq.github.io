@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="模型斩杀线示意：同一件事，首答案延迟相差约 96 倍">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="模型斩杀线示意：差 3 分，贵 10.5 倍（每任务成本 × 智能分）">
   <rect width="640" height="400" fill="#fffefa"/>
   <text x="40" y="46" font-family="'Maple Mono',monospace" font-size="12" letter-spacing="2" fill="#8a7f6d">MODEL CUTLINE / 02</text>
-  <text x="40" y="92" font-family="'Maple Mono',monospace" font-size="30" font-weight="700" fill="#221d17">同一件事，慢 96 倍。</text>
-  <text x="40" y="122" font-family="'Maple Mono',monospace" font-size="13" fill="#6f6558">横轴：智能指数 · 纵轴：首答案延迟（对数刻度）</text>
+  <text x="40" y="92" font-family="'Maple Mono',monospace" font-size="30" font-weight="700" fill="#221d17">差 3 分，贵 10.5 倍。</text>
+  <text x="40" y="122" font-family="'Maple Mono',monospace" font-size="13" fill="#6f6558">横轴：每任务成本（人民币 · 对数刻度） · 纵轴：AA 智能分</text>
 
   <g stroke="#e7ddc9" stroke-width="1">
     <line x1="56" y1="160" x2="600" y2="160"/>
@@ -31,8 +31,8 @@
   </g>
 
   <g font-family="'Maple Mono',monospace" font-size="11.5" fill="#3b332a">
-    <text x="132" y="350">Gemini 4 Carbon · 6.69s</text>
-    <text x="392" y="180">Claude Opus 5.5 · 641s</text>
+    <text x="340" y="290">GPT-6.2 Astra · 62.0 分 · ¥16.9</text>
+    <text x="352" y="180">Claude Fable 5.2 · 65.0 分 · ¥178</text>
   </g>
-  <text x="600" y="368" text-anchor="end" font-family="'Maple Mono',monospace" font-size="11" fill="#8a7f6d">线外的点，都能被线上某个模型替代</text>
+  <text x="600" y="368" text-anchor="end" font-family="'Maple Mono',monospace" font-size="11" fill="#8a7f6d">线外的点都能被线上替代 · 2026-12-03 快照 · v2.5.0</text>
 </svg>
