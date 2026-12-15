@@ -93,5 +93,5 @@ node --test tests/page.test.js tests/shell.test.js tests/streak.test.js   # 35 �
 
 ## 已知待办
 
-- `assets/og.png` 还是旧版，视觉稳定后再换。
+- 改首屏文案或版式后同步重拍 `assets/og.png`（配方见 progress.md §8 第 13 条）。
 - `progress.md` 是协作状态文件，改完仓库要更新 §2 与 §6。
