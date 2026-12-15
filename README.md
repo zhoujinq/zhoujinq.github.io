@@ -72,7 +72,7 @@ python -m http.server 8080
 
 ## 字体
 
-正文 Maple Mono CN（OFL），当前子集包含 **973 个字符**（整包中文版 18MB）。
+正文 Maple Mono CN（OFL），当前子集包含 **988 个字符**（整包中文版 18MB）。
 改了文案出现新字，就要重新子集化，否则新字回退系统字体：
 
 ```python
@@ -80,6 +80,8 @@ from fontTools import subset
 chars = set(open("index.html", encoding="utf-8").read()) | {chr(c) for c in range(0x20, 0x7f)}
 # 再按 chars 对 MapleMono-CN-Regular.ttf / -Bold.ttf 做 woff2 子集
 ```
+
+重子集前先用旧字符集做对照子集、逐字比对轮廓与步进，一致再覆盖，旧字符不能丢；字源没有的字符（如换行符）不补，保持回退字体。
 
 ## 测试与上线
 
