@@ -168,7 +168,7 @@ test('关于我保持指定顺序，履历与三个喜恶标题均为明显的�
   assert.match(html, /@media\(min-width:960px\)\{[\s\S]*?#about \.streak-grid\{margin:0;gap:12px\}/, '桌面打卡图片组应压缩留白');
   assert.doesNotMatch(about, /完整版 About|完整版About|详细履历与工作/);
   assert.ok(about.includes('<p class="goal-lead">人生目标是探索热爱和美好。</p>'), '人生目标必须使用用户指定的新原文');
-  assert.ok(about.includes('<p class="goal-belief">信念：人生追求的不应该是牛逼，而是幸福。</p>'), '信念必须使用用户指定的新原文');
+  assert.ok(about.includes('<p class="goal-belief">信念：想把难的事做成，也想把日子过好。</p>'), '信念必须使用 v3.6.8 用户认可的新原文');
   assert.equal((about.match(/class="goal-aside"/g) || []).length, 1, '目标信念下只保留一段小字');
   assert.ok(about.includes('<p class="goal-aside">写于2026-11-22周六-AI对黎曼猜想证明通过Lean验证：<br>虽然AI能证出黎曼猜想，但是AI享受不了吃喝玩乐也体验不到欢喜悲愁，AI击碎了人类的优越感，但人类拥有的东西仍然有很多。</p>'), '日期引文必须使用用户指定的新原文');
   assert.doesNotMatch(about, /我的人生目标|我的信念：|形式化验证|认知行为疗法|认知本身/, '目标信念的旧口径必须全部删除');
@@ -191,14 +191,16 @@ test('打卡、三项热爱、六条信念与喜恶全部使用指定原文', ()
   const beliefs = between('<ol class="belief-list">', '</ol>');
   assert.equal((beliefs.match(/<li>/g) || []).length, 6);
   assert.doesNotMatch(beliefs, /<p>|<strong>/, '六条信念只保留主标题，不附解释');
-  for (const text of ['弱小和无知不是生存的障碍，傲慢才是。', '相信二八定律，尊重边际递减效应。', '人生得意须尽欢，莫使金樽空对月。', '想做了就去做，知而不行，只是未知。', '多做酷而难的事情，少做平庸而容易的事情。', '我是积极的AI降临派，少焦虑，少因AI焦虑。']) assert.ok(beliefs.includes(`<li>${text}</li>`), `信念原文被改动：${text}`);
+  for (const text of ['弱小和无知不是生存的障碍，傲慢才是。', '相信二八定律，尊重边际递减效应。', '难的事要做成，日子也要过好。', '想做了就去做，知而不行，只是未知。', '多做酷而难的事情，少做平庸而容易的事情。', '我是积极的AI降临派，愿意拥抱变化，边学边做。']) assert.ok(beliefs.includes(`<li>${text}</li>`), `信念原文被改动：${text}`);
   assert.match(html, /\.belief-list\{display:grid;grid-template-columns:1fr;/, '六条信念必须单列');
   for (const text of ['喜欢学日语；', '喜欢看公众号，喜欢量子位，也喜欢半佛仙人、赛博禅心、数字生命卡兹克；', '爱打游戏， S16英雄联盟世界冠军BLG牛逼！', '喜欢看日本少年漫；', '喜欢看番茄小说的爽文。喜欢吃橘子，尤其是金钱橘。', '喜欢凡事优先问大模型，喜欢大肥鱼DeepSeek；', '喜欢的作家有马伯庸、当年明月，也听莫扎特和德彪西。']) assert.ok(about.includes(`<li>${text}</li>`), `喜欢清单原文被改动：${text}`);
   assert.ok(about.includes('<h2>我相信的一些东西</h2>'));
   assert.ok(about.includes('<h2>我喜欢的一些东西</h2>'));
   assert.ok(about.includes('<h2>我讨厌的一些东西</h2>'));
   assert.ok(about.includes('明明可以用自动化，却偏要人反复做。'));
-  assert.ok(about.includes('高度压力、疲惫状态下的情绪代偿失败。'));
+  assert.ok(about.includes('累了就刷短视频麻醉自己。'));
+  assert.ok(about.includes('累了一般去散步、发呆，缓过来再干。'));
+  assert.doesNotMatch(html, /科班|刷抖音|疲惫失控|没有那么害怕|金樽|而是幸福/, 'v3.6.8 阿里 HRG 特化版删除的旧口径不得再出现');
 });
 
 test('页面保持零框架、零 CDN、零外部资源请求', () => {
@@ -217,7 +219,7 @@ test('页脚只保留版权、版本和回顶，版本与本次发布一致', ()
   assert.doesNotMatch(footer, /这个页面|@mac|纯静态|无追踪/);
   assert.doesNotMatch(html, /这个页面\s*纯静态|id="contact"|class="contact-panel"|data-copy/);
   assert.match(html, /<header[\s\S]*?2336097716@qq\.com[\s\S]*?github\.com\/zhoujinq[\s\S]*?<\/header>/);
-  assert.match(footer, /<span class="ver">v3\.6\.0<\/span>/);
+  assert.match(footer, /<span class="ver">v3\.6\.8<\/span>/);
   assert.doesNotMatch(footer, /github\.com/, '页脚不再外链代码仓库');
 });
 

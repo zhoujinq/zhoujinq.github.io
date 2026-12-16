@@ -2,7 +2,7 @@
 
 个人主页：一个 `index.html` + 本地素材，没有构建步骤，没有外部请求，断网也能打开。
 
-线上：<https://zhoujinq.github.io/> ｜ 版本 v3.6.0（2026-12-16）
+线上：<https://zhoujinq.github.io/> ｜ 版本 v3.6.8（2026-12-16）
 
 ## 项目与本地使用时间
 
@@ -72,7 +72,7 @@ python -m http.server 8080
 
 ## 字体
 
-正文 Maple Mono CN（OFL），当前子集包含 **988 个字符**（整包中文版 18MB）。
+正文 Maple Mono CN（OFL），当前子集包含 **992 个字符**（整包中文版 18MB）。
 改了文案出现新字，就要重新子集化，否则新字回退系统字体：
 
 ```python
