@@ -19,7 +19,8 @@ const SLUGS = ['customer-commitment-ledger', 'model-cutline', 'n1-study-dashboar
 test('首屏保留像素名字与三行 80～100 字简介，终端默认不输出内容', () => {
   assert.match(html, /<title>周锦全的主页<\/title>/);
   assert.match(html, /class="logo"/);
-  assert.match(html, /AI Native 时代的实践者、成长者、学徒/);
+  assert.ok(html.includes('<p class="lead rise d3">AI Native 的学徒</p>'), '首屏定位必须使用用户指定的新原文');
+  assert.doesNotMatch(html, /<p class="lead[^>]*>[^<]*(?:时代的实践者|成长者|tilde)/, '首屏定位不应再出现旧口径或波浪号');
   const intro = between('<div class="hero-intro rise d4">', '</div>');
   assert.equal((intro.match(/<span>/g) || []).length, 3);
   const text = intro.replace(/<[^>]+>/g, '').replace(/\s/g, '');
@@ -166,11 +167,11 @@ test('关于我保持指定顺序，履历与三个喜恶标题均为明显的�
   assert.match(html, /@media\(min-width:960px\)\{[\s\S]*?#about \.life-visual\{height:54px;margin-bottom:8px\}/, '桌面热爱图片应明显缩小');
   assert.match(html, /@media\(min-width:960px\)\{[\s\S]*?#about \.streak-grid\{margin:0;gap:12px\}/, '桌面打卡图片组应压缩留白');
   assert.doesNotMatch(about, /完整版 About|完整版About|详细履历与工作/);
-  assert.ok(about.includes('<p class="goal-lead">我的人生目标是探索热爱和美好。</p>'));
-  assert.ok(about.includes('我的信念：人生的追求不应该是牛逼，而应该是幸福。'));
-  assert.equal((about.match(/class="goal-aside"/g) || []).length, 2, '日期引文与两段补充说明都要保持小字');
-  assert.ok(about.includes('<p class="goal-aside">写于2026-11-22周六，AI对黎曼猜想的证明通过Lean形式化验证：<br>虽然AI能证出黎曼猜想，但是AI享受不了吃喝玩乐也体验不到欢喜悲愁，AI击碎了人类的优越感，但人类拥有的东西仍然有很多。</p>'), '新增日期引文必须使用用户指定原文');
-  assert.ok(about.includes('<p class="goal-aside">在 AI 焦虑的时代，认知行为疗法是必要的。我们要改的可能不是行为，而是认知本身。</p>'));
+  assert.ok(about.includes('<p class="goal-lead">人生目标是探索热爱和美好。</p>'), '人生目标必须使用用户指定的新原文');
+  assert.ok(about.includes('<p class="goal-belief">信念：人生追求的不应该是牛逼，而是幸福。</p>'), '信念必须使用用户指定的新原文');
+  assert.equal((about.match(/class="goal-aside"/g) || []).length, 1, '目标信念下只保留一段小字');
+  assert.ok(about.includes('<p class="goal-aside">写于2026-11-22周六-AI对黎曼猜想证明通过Lean验证：<br>虽然AI能证出黎曼猜想，但是AI享受不了吃喝玩乐也体验不到欢喜悲愁，AI击碎了人类的优越感，但人类拥有的东西仍然有很多。</p>'), '日期引文必须使用用户指定的新原文');
+  assert.doesNotMatch(about, /我的人生目标|我的信念：|形式化验证|认知行为疗法|认知本身/, '目标信念的旧口径必须全部删除');
   assert.doesNotMatch(about, /亲密关系、职业能力和投资能力|十年后，我希望|如果只能留下一个代表作|穷则独善其身|知道自己不知道|集中力量办大事|生活不是只有延迟满足/);
 });
 
@@ -216,7 +217,7 @@ test('页脚只保留版权、版本和回顶，版本与本次发布一致', ()
   assert.doesNotMatch(footer, /这个页面|@mac|纯静态|无追踪/);
   assert.doesNotMatch(html, /这个页面\s*纯静态|id="contact"|class="contact-panel"|data-copy/);
   assert.match(html, /<header[\s\S]*?2336097716@qq\.com[\s\S]*?github\.com\/zhoujinq[\s\S]*?<\/header>/);
-  assert.match(footer, /<span class="ver">v3\.5\.0<\/span>/);
+  assert.match(footer, /<span class="ver">v3\.6\.0<\/span>/);
   assert.doesNotMatch(footer, /github\.com/, '页脚不再外链代码仓库');
 });
 
