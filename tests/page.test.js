@@ -32,7 +32,7 @@ test('首屏保留像素名字与三行 80～100 字简介，终端默认不输�
   assert.match(html, /\.tc-prompt\{[^}]*min-height:64px/, '终端输入区应略微增高');
   assert.match(html, /id="cmd"[^>]*autofocus/i, '终端输入框应在首次进入时自动聚焦');
   assert.match(html, /input\.focus\(\{preventScroll:true\}\)/, '脚本应主动聚焦终端且不把页面拉回顶部');
-  assert.match(html, /主页信息最近更新：2026-12-13/);
+  assert.match(html, /主页信息最近更新：2026-12-22/);
   assert.match(html, /<label class="ps" for="cmd">zjq : \/ \$<\/label>/);
   const terminal = between('<div class="tc-body" id="tcBody"', '</div>');
   assert.equal((terminal.match(/class="tc-line/g) || []).length, 0);
@@ -123,7 +123,7 @@ test('九个项目只贴一条原始网址，不放按钮也不放仓库', () =>
 
 test('前三项按简历终稿详介，后六项保持短、准', () => {
   const overlays = between('<template id="tpl-p1">', '<script id="shell-engine">');
-  for (const text of ['187 条配置、101 个模型', '累计辅助首次建联 80 家新客户', '200 多封邮件', '每周至少节省 5 小时', '均为虚构演示数据', '6 家客户', '¥178/任务', '62.0 分', '1992—2026 年 50 余套真题', '累计背词 8000 余个', '完成 13 套真题练习', '19 个不可证伪的空话词']) {
+  for (const text of ['96 条配置、43 个模型', '累计辅助首次建联 80 家新客户', '200 多封邮件', '每周至少节省 5 小时', '均为虚构演示数据', '6 家客户', '¥219', '62.0 分', '1992—2026 年 50 余套真题', '累计背词 8000 余个', '完成 13 套真题练习', '19 个不可证伪的空话词']) {
     assert.ok(overlays.includes(text), `覆盖层缺少口径：${text}`);
   }
   for (let i = 1; i <= 3; i += 1) {
@@ -219,7 +219,7 @@ test('页脚只保留版权、版本和回顶，版本与本次发布一致', ()
   assert.doesNotMatch(footer, /这个页面|@mac|纯静态|无追踪/);
   assert.doesNotMatch(html, /这个页面\s*纯静态|id="contact"|class="contact-panel"|data-copy/);
   assert.match(html, /<header[\s\S]*?2336097716@qq\.com[\s\S]*?github\.com\/zhoujinq[\s\S]*?<\/header>/);
-  assert.match(footer, /<span class="ver">v3\.6\.8<\/span>/);
+  assert.match(footer, /<span class="ver">v3\.7\.8<\/span>/);
   assert.doesNotMatch(footer, /github\.com/, '页脚不再外链代码仓库');
 });
 

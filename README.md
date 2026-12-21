@@ -2,7 +2,7 @@
 
 个人主页：一个 `index.html` + 本地素材，没有构建步骤，没有外部请求，断网也能打开。
 
-线上：<https://zhoujinq.github.io/> ｜ 版本 v3.6.8（2026-12-16）
+线上：<https://zhoujinq.github.io/> ｜ 版本 v3.7.8（2026-12-22）
 
 ## 项目与本地使用时间
 
@@ -33,9 +33,9 @@
 ```
 index.html                  结构、样式、终端与覆盖层脚本，全在这里
 assets/maple-*.woff2        Maple Mono CN 子集（正文 / 粗体）
-assets/shot-sales.svg       01 销售助手工作流示意
+assets/shot-sales.svg       01 销售助手界面截图（WebP 包在 SVG 里，首屏内嵌）
 assets/shot-cutline.webp     02 模型斩杀线界面截图（首屏内嵌）
-assets/shot-growing.svg     04 Personal AI 示意
+assets/shot-growing.svg     04 Personal AI 界面截图（WebP 包在 SVG 里）
 assets/shot-n1.webp         03 日语 N1 备考教练截图（首屏内嵌）
 assets/shot-*.webp          其他项目截图
 assets/life-*.webp|jpg      关于我三项热爱素材
@@ -72,7 +72,7 @@ python -m http.server 8080
 
 ## 字体
 
-正文 Maple Mono CN（OFL），当前子集包含 **992 个字符**（整包中文版 18MB）。
+正文 Maple Mono CN（OFL），当前子集包含 **1039 个字符**（整包中文版 18MB）。
 改了文案出现新字，就要重新子集化，否则新字回退系统字体：
 
 ```python
