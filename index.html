@@ -371,20 +371,6 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-
   .card-foot{white-space:nowrap;font-size:11px}
   .card.secondary .card-foot{font-size:10px}
 }
-/* ── 第三组：10–13 最近做的（v3.8.0 新增，沿用次卡的缩小比例与暖纸卡片） ── */
-.recent-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 18px;padding-bottom:9px;border-bottom:1px dashed var(--line)}
-.recent-head h3{margin:0;font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--ink-2)}
-.recent-head .recent-note{margin-left:auto;font-size:12px;color:var(--muted);letter-spacing:.06em}
-.recent-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.card.recent .media{aspect-ratio:16/9}
-.card.recent .card-meta{padding:11px 13px 4px;gap:8px}
-.card.recent .card-name{font-size:14.5px;line-height:1.4;min-height:2.8em;-webkit-line-clamp:2}
-.card.recent .card-foot{padding:0 13px 11px;font-size:11px;white-space:nowrap}
-@media (max-width:900px){
-  .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .card.recent .card-foot .open{display:none}
-}
-@media (max-width:560px){.recent-grid{grid-template-columns:1fr;gap:14px}}
 @media (max-width:720px){
   .featured-grid{grid-template-columns:1fr;gap:16px}
   .secondary-grid{grid-template-columns:1fr;row-gap:88px}
@@ -824,7 +810,7 @@ body{background-image:none}
   <main id="main" tabindex="-1">
 
   <section id="projects">
-    <div class="sec-head"><h2>Vibe Coding项目</h2><span class="cnt">13 个项目 · 都能点开</span></div>
+    <div class="sec-head"><h2>Vibe Coding项目</h2><span class="cnt">9 个项目 · 都能点开</span></div>
     <div class="grid featured-grid">
       <article class="card" data-id="p1" data-name="销售助手 · 客户管理系统">
         <button class="card-btn" type="button" aria-label="打开 销售助手 · 客户管理系统 详情">
@@ -889,37 +875,6 @@ body{background-image:none}
           <div class="media"><img src="assets/shot-resume.webp" alt="简历工坊 Pro界面预览" loading="lazy" decoding="async"></div>
           <span class="f-line"><span class="f-no">09</span><span class="card-name">简历工坊 Pro</span><span class="f-open">↗</span></span>
           <span class="f-sub">先把事实对清楚，再调排版</span>
-        </button>
-      </article>
-    </div>
-    <div class="recent-head"><h3>最近做的</h3><span class="recent-note">10–13 · 2026-12 新公开</span></div>
-    <div class="grid recent-grid">
-      <article class="card recent" data-id="p10" data-name="AI 灵动岛 · 多 Agent 状态中枢">
-        <button class="card-btn" type="button" aria-label="打开 AI 灵动岛 · 多 Agent 状态中枢 详情">
-          <div class="media"><img src="assets/shot-island.webp" alt="AI 灵动岛 · 多 Agent 状态中枢界面预览" loading="lazy" decoding="async"></div>
-          <div class="card-meta"><span class="card-no">10</span><h3 class="card-name">AI 灵动岛 ·<br>多 Agent 状态中枢</h3></div>
-          <div class="card-foot">好几个 Agent，一个队列看完<span class="open">点开 →</span></div>
-        </button>
-      </article>
-      <article class="card recent" data-id="p11" data-name="OA 群协作治理工作台">
-        <button class="card-btn" type="button" aria-label="打开 OA 群协作治理工作台 详情">
-          <div class="media"><img src="assets/shot-oa.webp" alt="OA 群协作治理工作台界面预览" loading="lazy" decoding="async"></div>
-          <div class="card-meta"><span class="card-no">11</span><h3 class="card-name">OA 群协作<br>治理工作台</h3></div>
-          <div class="card-foot">10 秒诊断，群里少刷屏<span class="open">点开 →</span></div>
-        </button>
-      </article>
-      <article class="card recent" data-id="p12" data-name="反囤积学习工作台">
-        <button class="card-btn" type="button" aria-label="打开 反囤积学习工作台 详情">
-          <div class="media"><img src="assets/shot-hoard.webp" alt="反囤积学习工作台界面预览" loading="lazy" decoding="async"></div>
-          <div class="card-meta"><span class="card-no">12</span><h3 class="card-name">反囤积学习<br>工作台</h3></div>
-          <div class="card-foot">少囤资料，多做出来<span class="open">点开 →</span></div>
-        </button>
-      </article>
-      <article class="card recent" data-id="p13" data-name="语音面试模拟教练">
-        <button class="card-btn" type="button" aria-label="打开 语音面试模拟教练 详情">
-          <div class="media"><img src="assets/shot-voice.webp" alt="语音面试模拟教练界面预览" loading="lazy" decoding="async"></div>
-          <div class="card-meta"><span class="card-no">13</span><h3 class="card-name">语音面试<br>模拟教练</h3></div>
-          <div class="card-foot">30 秒说一段，当场复盘<span class="open">点开 →</span></div>
         </button>
       </article>
     </div>
@@ -999,7 +954,7 @@ body{background-image:none}
 
   </main>
 
-  <footer><span>© 2026 周锦全</span><span class="ver">v3.8.0</span><span class="sp"><a class="totop" href="#top">↑ 回顶</a></span></footer>
+  <footer><span>© 2026 周锦全</span><span class="ver">v3.8.1</span><span class="sp"><a class="totop" href="#top">↑ 回顶</a></span></footer>
 
 </div>
 
@@ -1120,59 +1075,11 @@ body{background-image:none}
   <div class="ov-seg"><h4>栈</h4><p class="stack">Python + PyYAML + PyMuPDF · YAML → HTML → 无头打印</p></div>
 </template>
 
-<template id="tpl-p10">
-  <div class="ov-head"><span class="ov-no">10</span><h2 class="ov-name">AI 灵动岛 · 多 Agent 状态中枢</h2></div>
-  <p class="ov-one">好几个 AI Agent 同时在跑，谁在等你、谁出错了，在屏幕顶上一个小条里一眼看完。</p>
-  <div class="ov-links"><a href="https://github.com/zhoujinq/agent-island" target="_blank" rel="noopener">https://github.com/zhoujinq/agent-island</a></div>
-  <div class="ov-seg"><h4>一眼看到的数</h4><p>Windows 桌面上的本地小工具。能接 Claude Code、Codex CLI、OpenClaw 和普通脚本，等你处理或出错的排在最前面。</p></div>
-  <div class="ov-seg"><h4>我解决了什么</h4><ul class="steps">
-          <li>不用在好几个窗口之间来回切：所有 Agent 的状态排成一个待处理队列，点一下就能回到原来的终端或编辑器。</li>
-          <li>可以稍后提醒、置顶，也能回看处理记录；数据只留在本机。</li>
-        </ul></div>
-  <div class="ov-seg"><h4>栈</h4><p class="stack">Electron · React + TypeScript · 本地 JSONL / Webhook 接入</p></div>
-</template>
-
-<template id="tpl-p11">
-  <div class="ov-head"><span class="ov-no">11</span><h2 class="ov-name">OA 群协作治理工作台</h2></div>
-  <p class="ov-one">工作群消息刷个不停、事情没人认领？用几条写死的规矩，让群里的事有人管、有结论。</p>
-  <div class="ov-links"><a href="https://zhoujinq.github.io/oa-group-collab-playbook/" target="_blank" rel="noopener">https://zhoujinq.github.io/oa-group-collab-playbook/</a></div>
-  <div class="ov-seg"><h4>一眼看到的数</h4><p>勾几个群里的毛病，10 秒给出健康度分数和 3 条马上能做的改法；再建群公约、交接卡、结论卡、升级卡，可直接贴进飞书、钉钉、企业微信或 Slack。</p></div>
-  <div class="ov-seg"><h4>我解决了什么</h4><ul class="steps">
-          <li>一件事只定一个负责人；同一个话题聊过 15 条还没结论，就停下来改成文档或短会。</li>
-          <li>群里有 AI Agent 时，默认不发言，被叫到才回话，免得几个 Agent 互相接话刷屏。</li>
-        </ul></div>
-  <div class="ov-seg"><h4>栈</h4><p class="stack">Skill · 单文件 HTML · 原生 JS · 离线可用</p></div>
-</template>
-
-<template id="tpl-p12">
-  <div class="ov-head"><span class="ov-no">12</span><h2 class="ov-name">反囤积学习工作台</h2></div>
-  <p class="ov-one">总在找资料、整理资料，却一直没真正开始学？这里逼你先做出一点东西。</p>
-  <div class="ov-links"><a href="https://zhoujinq.github.io/learn-not-hoard/" target="_blank" rel="noopener">https://zhoujinq.github.io/learn-not-hoard/</a></div>
-  <div class="ov-seg"><h4>一眼看到的数</h4><p>当前 v0.2.0。同一个主题最多留 3 份资料；连续只看不写满 15 分钟，就提醒你停下来动手。</p></div>
-  <div class="ov-seg"><h4>我解决了什么</h4><ul class="steps">
-          <li>学完要用自己的话讲清楚、举一个反例、再做一个小练习，三问答不上来就不算学会。</li>
-          <li>最近 7 天看资料和做产出各花了多久，画成一张图对比，一眼看出是不是又在囤资料。</li>
-        </ul></div>
-  <div class="ov-seg"><h4>栈</h4><p class="stack">Skill · 单文件 HTML · 原生 JS · localStorage</p></div>
-</template>
-
-<template id="tpl-p13">
-  <div class="ov-head"><span class="ov-no">13</span><h2 class="ov-name">语音面试模拟教练</h2></div>
-  <p class="ov-one">别再对着稿子背面试答案了，让 AI 当面试官，用语音和你一问一答。</p>
-  <div class="ov-links"><a href="https://zhoujinq.github.io/voice-interview-coach-skill/" target="_blank" rel="noopener">https://zhoujinq.github.io/voice-interview-coach-skill/</a></div>
-  <div class="ov-seg"><h4>一眼看到的数</h4><p>当前 v0.2.0。有技术深挖、业务销售、压力追问、HR 价值观四种面试官，一次只问一题，每次回答控制在 20–35 秒。</p></div>
-  <div class="ov-seg"><h4>我解决了什么</h4><ul class="steps">
-          <li>回答一模糊，面试官就追问数字、边界或反例；练完按五个方面逐题打分，指出原话里的漏洞。</li>
-          <li>可以开麦说 30、60 或 90 秒，自动标出「然后」「这个」之类的口头禅，历次得分画成趋势图。</li>
-        </ul></div>
-  <div class="ov-seg"><h4>栈</h4><p class="stack">Skill · 语音提示词模板 · 单文件 HTML · Web Speech</p></div>
-</template>
-
 <script id="shell-engine">
 (function(root){
   "use strict";
 
-  var PROJECTS = ["销售助手 · 客户管理系统","AI 模型斩杀线","日语 N1 备考教练","Personal AI · 会成长的个人助手","个人理财投资助手","外卖吃啥","破万卷","API 商机雷达","简历工坊 Pro","AI 灵动岛 · 多 Agent 状态中枢","OA 群协作治理工作台","反囤积学习工作台","语音面试模拟教练"];
+  var PROJECTS = ["销售助手 · 客户管理系统","AI 模型斩杀线","日语 N1 备考教练","Personal AI · 会成长的个人助手","个人理财投资助手","外卖吃啥","破万卷","API 商机雷达","简历工坊 Pro"];
   var PROJECT_BRIEFS = [
     "见客户前、开完会、收到邮件，要跟进的事都帮我整理好，累计帮我第一次联系上 80 家新客户。",
     "把各个 AI 模型的聪明程度和价格放进同一张图，一眼看出按预算哪个最划算。",
@@ -1182,11 +1089,7 @@ body{background-image:none}
     "午饭不知道吃啥？先按预算和口味筛一筛，再转转盘，一轮里不会重复转到同一道。",
     "每天刷到的一大堆内容 AI 先替你读，总结不超过 400 字，每周只挑一篇最值得的给你认真读。",
     "每周从公开消息里挑出几个值得问问的销售机会，跟进还是先放一放，由你决定。",
-    "先把简历里的经历和数字对清楚，再去调排版；空话太多会拦下来，交出去前还要亲眼看一遍。",
-    "好几个 AI Agent 同时在跑，谁在等你、谁出错了，在屏幕顶上一个小条里一眼看完。",
-    "工作群消息刷个不停、事情没人认领？用几条写死的规矩，让群里的事有人管、有结论。",
-    "总在找资料、整理资料，却一直没真正开始学？这里逼你先做出一点东西。",
-    "别再对着稿子背面试答案了，让 AI 当面试官，用语音和你一问一答。"
+    "先把简历里的经历和数字对清楚，再去调排版；空话太多会拦下来，交出去前还要亲眼看一遍。"
   ];
   var PROJECT_FEATURED = [
     "痛点：客户线索、会议纪要、邮件和待办散在好几处，要反复翻找、手动整理，一忙就漏跟进或拖过期限。\n思路：我在飞书上搭了一个 AI 助手。见客户之前，它先整理线索、查客户背景、起草第一封联系邮件，结果记回客户表。开完会，它把录音转成文字，整理成纪要和待办。客户发来英文邮件，它先写好回复草稿，附上中文说明，我看过再发。每天早上它提醒我今天该跟进谁，每周再帮我查一遍有没有漏掉或过期的事。\n结果：累计辅助首次建联 80 家新客户、起草或回复 200 多封邮件，每周至少节省 5 小时。",
@@ -1532,7 +1435,7 @@ body{background-image:none}
     };
     commands.life=function(){return ok(FILES["/life"]);};
     commands.links=function(){return ok(FILES["/contact"]);};
-    commands.index=function(){return ok("站点目录\n/about：经历与学习路径\n/projects：13 个项目（前三项详介，后十项简介）\n/life：连胜、游戏、小说和音乐\n输入 about、projects 或 life 可直接阅读对应简介。");};
+    commands.index=function(){return ok("站点目录\n/about：经历与学习路径\n/projects：9 个项目（前三项详介，后六项简介）\n/life：连胜、游戏、小说和音乐\n输入 about、projects 或 life 可直接阅读对应简介。");};
     commands.exit=function(){return ok("这是主页里的虚拟终端，不会关闭或离开页面。输入 clear 清空输出，输入 help 查看命令。");};
     commands.clear=function(){return ok("",{type:"clear"});};
     commands.whoami=function(){return ok("周锦全｜AI Native 时代的实践者、成长者、学徒。");};

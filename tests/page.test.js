@@ -56,16 +56,13 @@ test('项目区只有两行：3 张主卡，第二行三组上小卡下夹页', 
   assert.equal((html.match(/<article class="card secondary" data-id="p\d"/g) || []).length, 3);
   assert.equal((html.match(/<article class="card folded" data-id="p\d"/g) || []).length, 3);
   assert.doesNotMatch(html, /<details class="project-book"/, '项目书应已删除');
-  assert.doesNotMatch(html, /class="shelf"|class="folder-grid"|还有 3 个 · 折起来放着/, '07～09 不能从夹页里拆出来另起一行');
-  const recentStart = html.indexOf('<div class="recent-head">');
-  const projectsEnd = html.indexOf('  </section>\n  <section id="about">');
-  assert.ok(html.indexOf('data-id="p9"') < recentStart && recentStart < projectsEnd, 'v3.8.0 新增的 10～13 放在两行九项目之后、关于我之前');
+  assert.doesNotMatch(html, /class="shelf"|class="folder-grid"|还有 3 个 · 折起来放着/, '不能另起第三行');
   const order = ['销售助手 · 客户管理系统', 'AI 模型斩杀线', '日语 N1 备考教练',
     'Personal AI · 会成长的个人助手', '个人理财投资助手', '外卖吃啥', '破万卷', 'API 商机雷达', '简历工坊 Pro'];
   order.forEach((name, i) => {
     assert.ok(html.includes(`data-id="p${i + 1}" data-name="${name}"`), `第 ${i + 1} 个项目应为 ${name}`);
   });
-  assert.match(html, /13 个项目 · 都能点开/);
+  assert.match(html, /9 个项目 · 都能点开/);
   assert.doesNotMatch(html, /<span class="dot"><\/span>在线/, '卡片不再标在线状态');
   assert.doesNotMatch(html, /虚构快照|数字全虚构/, '不再出现虚构快照类状态文字');
 });
@@ -99,7 +96,7 @@ test('04～06 进一步缩小并微倾斜，07～09 分别夹在对应卡片下�
   }
 });
 
-test('原九个项目只贴一条原始网址，不放按钮也不放仓库', () => {
+test('九个项目只贴一条原始网址，不放按钮也不放仓库', () => {
   const sites = [
     'https://zhoujinq.github.io/customer-commitment-ledger/',
     'https://zhoujinq.github.io/model-cutline/',
@@ -111,7 +108,7 @@ test('原九个项目只贴一条原始网址，不放按钮也不放仓库', ()
     'https://zhoujinq.github.io/api-opportunity-radar/',
     'https://zhoujinq.github.io/resume-master/'
   ];
-  assert.equal((html.match(/class="ov-links"/g) || []).length, 13);
+  assert.equal((html.match(/class="ov-links"/g) || []).length, 9);
   for (let i = 1; i <= 9; i += 1) {
     const tpl = between(`<template id="tpl-p${i}">`, '</template>');
     const site = sites[i - 1];
@@ -136,7 +133,7 @@ test('前三项按简历终稿详介，后六项保持短、准', () => {
   for (const stale of ['70 条配置', '34 个模型', '约 130 条跟进', '51 套真题', '九项门禁', '为什么做', '打开网站']) {
     assert.ok(!overlays.includes(stale), `仍在沿用旧内容：${stale}`);
   }
-  const plain = Array.from({ length: 9 }, (_, k) => between(`<template id="tpl-p${k + 1}">`, '</template>')).join('').replace(/<[^>]+>/g, '').replace(/\s/g, '');
+  const plain = overlays.replace(/<[^>]+>/g, '').replace(/\s/g, '');
   assert.ok(plain.length < 2800, `前三项详介、后六项简介合计 ${plain.length} 字，仍然太长`);
   for (let i = 4; i <= 9; i += 1) {
     const tpl = between(`<template id="tpl-p${i}">`, '</template>');
@@ -222,7 +219,7 @@ test('页脚只保留版权、版本和回顶，版本与本次发布一致', ()
   assert.doesNotMatch(footer, /这个页面|@mac|纯静态|无追踪/);
   assert.doesNotMatch(html, /这个页面\s*纯静态|id="contact"|class="contact-panel"|data-copy/);
   assert.match(html, /<header[\s\S]*?2336097716@qq\.com[\s\S]*?github\.com\/zhoujinq[\s\S]*?<\/header>/);
-  assert.match(footer, /<span class="ver">v3\.8\.0<\/span>/);
+  assert.match(footer, /<span class="ver">v3\.8\.1<\/span>/);
   assert.doesNotMatch(footer, /github\.com/, '页脚不再外链代码仓库');
 });
 
