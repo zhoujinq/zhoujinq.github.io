@@ -88,6 +88,7 @@ chars = set(open("index.html", encoding="utf-8").read()) | {chr(c) for c in rang
 
 ```bash
 node --test tests/page.test.js tests/shell.test.js tests/streak.test.js tests/v381.test.js   # 38 项
+node tests/site-audit.cjs --out /tmp/zhoujinq-github-io-audit   # 链接、锚点、隐私口径、字体子集、桌面与手机无头浏览器巡检；--skip-external 跳过站外链接
 ```
 
 仓库名必须是 `zhoujinq.github.io`，Pages 才伺服在根域名。推 `main` 自动构建；页脚版本号是静态文本，不再外链 Release。

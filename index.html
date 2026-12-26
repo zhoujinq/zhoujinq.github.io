@@ -554,6 +554,21 @@ footer .ver{color:var(--faint);border-bottom-color:transparent}
   .ov.detailed .ov-body{max-height:68vh}
 }
 
+/* <=900px: overlay stacks vertically; prev/next were absolute to the panel,
+   covered body text and scrolled away with it. Pin them to the viewport
+   bottom-left and reserve bottom padding so the last line can scroll clear. */
+@media (max-width:900px){
+  .ov-nav{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px))}
+  .ov-body,.ov-body.detailed{padding-bottom:64px}
+}
+/* <=560px: projects 04-09 overlay could not scroll (panel overflow:hidden),
+   so on narrow phones the last line was clipped. Make the panel scrollable
+   and let the body size to its content so the bottom padding counts. */
+@media (max-width:560px){
+  .ov-panel{overflow-y:auto}
+  .ov:not(.detailed) .ov-body{flex:none}
+}
+
 @media (max-width:720px){
   :root{--pad:18px;--lh:28px}
   body{font-size:14.5px;background-size:100% 28px;
@@ -1632,7 +1647,7 @@ body{background-image:none}
     var key = e.key.toLowerCase();
     if (e.key === "ArrowUp" || (e.ctrlKey && key === "p")){ e.preventDefault(); moveHistory(-1); }
     else if (e.key === "ArrowDown" || (e.ctrlKey && key === "n")){ e.preventDefault(); moveHistory(1); }
-    else if (e.key === "Tab"){ e.preventDefault(); complete(); }
+    else if (e.key === "Tab" && !e.shiftKey){ e.preventDefault(); complete(); } /* Shift+Tab still moves focus out */
     else if (key === "l" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); body.innerHTML=""; body.hidden=true; }
     else if (key === "c" && e.ctrlKey){ e.preventDefault(); echo(input.value+"^C"); input.value=""; sync(); body.hidden=false; }
   });
@@ -1801,6 +1816,9 @@ body{background-image:none}
     config.interactivity.events.onclick.enable = false;
   }
   window.particlesJS("particles-js", config);
+  /* Decorative canvas: keep it out of the Tab order (it sits inside aria-hidden). */
+  var cvs = document.querySelector("#particles-js canvas");
+  if (cvs) cvs.setAttribute("tabindex", "-1");
 })();
 </script>
 
